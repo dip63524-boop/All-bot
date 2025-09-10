@@ -1,0 +1,60 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TV Shows Mini App</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  body { font-family: Arial; margin: 0; padding: 0; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; background: #222; color: #fff; }
+  nav { display: flex; justify-content: center; margin: 10px 0; }
+  nav button { padding: 10px 20px; margin: 0 5px; cursor: pointer; }
+  section { padding: 20px; display: none; }
+  section.active { display: block; }
+  button.video-btn, button.earn-btn { padding: 10px 20px; margin: 5px 0; cursor: pointer; width: 100%; font-size: 16px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>TV Shows</div>
+  <div id="credit-display">Credits: 0</div>
+</header>
+
+<nav>
+  <button id="shows-tab">Shows</button>
+  <button id="earn-tab">Earn Credit</button>
+</nav>
+
+<!-- Shows Section -->
+<section id="shows-section" class="active">
+  <button class="video-btn" data-video="video1">Video 1</button>
+  <button class="video-btn" data-video="video2">Video 2</button>
+  <button class="video-btn" data-video="video3">Video 3</button>
+</section>
+
+<!-- Earn Credit Section -->
+<section id="earn-section">
+  <button class="earn-btn">Watch Ad & Earn 1 Credit</button>
+</section>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.expand();
+
+// Initial credit (we sync with bot automatically when page opens)
+let credits = 0;
+
+// Update credit display
+function updateCreditsDisplay() {
+    document.getElementById('credit-display').innerText = `Credits: ${credits}`;
+}
+
+// Tab switching
+document.getElementById('shows-tab').addEventListener('click', () => {
+    document.getElementById('shows-section').classList.add('active');
+    document.getElementById('earn-section').classList.remove('active');
+});
+
+document.getElementById('earn-tab').addEventListener('click', () => {
+    document.getElementById('earn
